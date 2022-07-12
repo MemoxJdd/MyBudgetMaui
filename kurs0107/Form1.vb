@@ -1,0 +1,28 @@
+﻿Public Class Form1
+    Dim i, j, ogrsayi, ort As Integer
+    Dim notu(3) As Integer
+    Dim ograd() As String
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        ogrsayi = Val(InputBox("Oğrenci sayisini giriniz"))
+        ort = 0
+        'MsgBox("ogrenci sayısı:" & ogrsayi)
+        ReDim ograd(ogrsayi)
+        For i = 0 To (ogrsayi - 1)
+
+            ograd(i) = InputBox((i + 1) & ". Öğrenci adını giriniz")
+            ListBox1.Items.Add(ograd(i))
+            For j = 0 To 2
+                notu(j) = InputBox(ograd(i) & " nin " & (j + 1) & ".notunu giriniz")
+                ListBox1.Items.Add((j + 1) & ".notu" & notu(j))
+                ort = ort + (notu(j) / 3)
+            Next
+            ListBox1.Items.Add("karne notu" & ort)
+            ort = 0
+        Next
+
+
+    End Sub
+
+
+
+End Class

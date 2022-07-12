@@ -1,0 +1,4 @@
+﻿[*.vb]
+
+# BC40046: Tür ve kısmi tür çakışıyor, ancak içlerinden biri kısmi olarak bildirildiğinden birleştiriliyorlar
+dotnet_diagnostic.BC40046.severity = none

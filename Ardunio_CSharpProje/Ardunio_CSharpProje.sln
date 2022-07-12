@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32526.322
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ardunio_CSharpProje", "Ardunio_CSharpProje.csproj", "{E13E5BB1-7A82-4A78-AA23-C73823084310}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E13E5BB1-7A82-4A78-AA23-C73823084310}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E13E5BB1-7A82-4A78-AA23-C73823084310}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E13E5BB1-7A82-4A78-AA23-C73823084310}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E13E5BB1-7A82-4A78-AA23-C73823084310}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {125B3DE5-E4ED-40A6-857E-51E3C14A5098}
+	EndGlobalSection
+EndGlobal
