@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnUpdate = new System.Windows.Forms.Button();
+            //this.btnDelete = new System.Windows.Forms.Button();
+            //this.btnUpdate = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tbxstockAmountUpdate = new System.Windows.Forms.TextBox();
             this.lblstockAmountUpdate = new System.Windows.Forms.Label();
@@ -56,25 +56,25 @@
             // 
             // btnDelete
             // 
-            this.btnDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnDelete.Location = new System.Drawing.Point(12, 17);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(200, 37);
-            this.btnDelete.TabIndex = 9;
-            this.btnDelete.Text = "Delete";
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
+            //this.btnDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            //this.btnDelete.Location = new System.Drawing.Point(12, 17);
+            //this.btnDelete.Name = "btnDelete";
+            //this.btnDelete.Size = new System.Drawing.Size(200, 37);
+            //this.btnDelete.TabIndex = 9;
+            //this.btnDelete.Text = "Delete";
+            //this.btnDelete.UseVisualStyleBackColor = true;
+            //this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
             // 
             // btnUpdate
             // 
-            this.btnUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnUpdate.Location = new System.Drawing.Point(589, 538);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(200, 43);
-            this.btnUpdate.TabIndex = 7;
-            this.btnUpdate.Text = "Update";
-            this.btnUpdate.UseVisualStyleBackColor = true;
-            this.btnUpdate.Click += new System.EventHandler(this.BtnUpdate_Click);
+            //this.btnUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            //this.btnUpdate.Location = new System.Drawing.Point(589, 538);
+            //this.btnUpdate.Name = "btnUpdate";
+            //this.btnUpdate.Size = new System.Drawing.Size(200, 43);
+            //this.btnUpdate.TabIndex = 7;
+            //this.btnUpdate.Text = "Update";
+            //this.btnUpdate.UseVisualStyleBackColor = true;
+            //this.btnUpdate.Click += new System.EventHandler(this.BtnUpdate_Click);
             // 
             // groupBox1
             // 
@@ -149,7 +149,7 @@
             this.btnAdd.TabIndex = 8;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.BtnAdd_Click);
+            //this.btnAdd.Click += new System.EventHandler(this.BtnAdd_Click);
             // 
             // gbxAdd
             // 
@@ -225,7 +225,7 @@
             this.dgwProducts.RowTemplate.Height = 24;
             this.dgwProducts.Size = new System.Drawing.Size(829, 250);
             this.dgwProducts.TabIndex = 4;
-            this.dgwProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgwProducts_CellClick);
+            //this.dgwProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler//(this.DgwProducts_CellClick);
             // 
             // lblSearch
             // 
@@ -244,7 +244,7 @@
             this.tbxSearch.Name = "tbxSearch";
             this.tbxSearch.Size = new System.Drawing.Size(200, 30);
             this.tbxSearch.TabIndex = 11;
-            this.tbxSearch.TextChanged += new System.EventHandler(this.TbxSearch_TextChanged);
+           // this.tbxSearch.TextChanged += new System.EventHandler(this.TbxSearch_TextChanged);
             // 
             // btnGetById
             // 
@@ -254,7 +254,7 @@
             this.btnGetById.TabIndex = 12;
             this.btnGetById.Text = "Get By Id";
             this.btnGetById.UseVisualStyleBackColor = true;
-            this.btnGetById.Click += new System.EventHandler(this.BtnGetById_Click);
+           // this.btnGetById.Click += new System.EventHandler(this.BtnGetById_Click);
             // 
             // Form1
             // 
@@ -265,7 +265,7 @@
             this.Controls.Add(this.tbxSearch);
             this.Controls.Add(this.lblSearch);
             this.Controls.Add(this.btnDelete);
-            this.Controls.Add(this.btnUpdate);
+            //this.Controls.Add(this.btnUpdate);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.gbxAdd);

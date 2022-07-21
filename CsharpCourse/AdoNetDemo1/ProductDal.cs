@@ -10,7 +10,8 @@ namespace AdoNetDemo1
 {
     public class ProductDal
     {
-        SqlConnection _connection = new SqlConnection(@"Data Source=LAPTOP-JN6C6REN\MSSQLSERVER01;Initial Catalog=ETradeNew;Integrated Security=True;Pooling=False");
+        SqlConnection _connection = new SqlConnection(@"Data Source=HPJN6C6REN\MSSQLSERVER01;Initial Catalog=ETradeNew;Integrated Security=True;Pooling=False");
+        //@"Data Source=HPJN6C6REN\MSSQLSERVER01;Initial Catalog=ETradeNew;Integrated Security=True;Pooling=False"
         public List<Product> GetAll()
         {
 

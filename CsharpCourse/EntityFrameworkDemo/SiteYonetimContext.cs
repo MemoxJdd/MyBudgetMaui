@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace EntityFrameworkDemo
 {
-    public class ETradeContext : DbContext
+    public class SiteYonetimContext : DbContext
     {
-        public DbSet<Product> Products { get; set; }
+        public DbSet<Uye> Uyeler { get; set; }
 
 
     }
