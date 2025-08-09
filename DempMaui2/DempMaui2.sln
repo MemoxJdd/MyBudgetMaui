@@ -1,0 +1,39 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DempMaui2.AppHost", "DempMaui2.AppHost\DempMaui2.AppHost.csproj", "{1427F653-7D43-49B4-B0C0-72D3CEF7FB68}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DempMaui2.ServiceDefaults", "DempMaui2.ServiceDefaults\DempMaui2.ServiceDefaults.csproj", "{F99DA116-55E9-4CD4-B712-DCF48BA87AA4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DempMaui2.ApiService", "DempMaui2.ApiService\DempMaui2.ApiService.csproj", "{98BCD12C-6A78-4B69-AFCC-9B5D17D1DB78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DempMaui2.Web", "DempMaui2.Web\DempMaui2.Web.csproj", "{1EB95B49-E10B-44DB-BFEE-DE637A71C1EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1427F653-7D43-49B4-B0C0-72D3CEF7FB68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1427F653-7D43-49B4-B0C0-72D3CEF7FB68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1427F653-7D43-49B4-B0C0-72D3CEF7FB68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1427F653-7D43-49B4-B0C0-72D3CEF7FB68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F99DA116-55E9-4CD4-B712-DCF48BA87AA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F99DA116-55E9-4CD4-B712-DCF48BA87AA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F99DA116-55E9-4CD4-B712-DCF48BA87AA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F99DA116-55E9-4CD4-B712-DCF48BA87AA4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98BCD12C-6A78-4B69-AFCC-9B5D17D1DB78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98BCD12C-6A78-4B69-AFCC-9B5D17D1DB78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98BCD12C-6A78-4B69-AFCC-9B5D17D1DB78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98BCD12C-6A78-4B69-AFCC-9B5D17D1DB78}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EB95B49-E10B-44DB-BFEE-DE637A71C1EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EB95B49-E10B-44DB-BFEE-DE637A71C1EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EB95B49-E10B-44DB-BFEE-DE637A71C1EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EB95B49-E10B-44DB-BFEE-DE637A71C1EC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

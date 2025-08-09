@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DemoMaui.MainPage">
+
+    <StackLayout Orientation="Vertical" 
+                 VerticalOptions="Center"
+                 HorizontalOptions="Center">
+        <Label  Text="Lütfen Favori Renginizi Seçiniz" />
+        <RadioButton GroupName="Colors" Value="Red" Content="Kırmızı" CheckedChanged="RadioButton_CheckedChanged"/>
+        <RadioButton GroupName="Colors" Value="Blue" Content="Mavi" CheckedChanged="RadioButton_CheckedChanged"/>
+        <RadioButton GroupName="Colors" Value="Green" Content="Yeşil" CheckedChanged="RadioButton_CheckedChanged"/>
+        <Label x:Name="SelectedColor" Margin="0,0,0,5"/>
+
+        <Label Text="Bildirimleri Aç/Kapa"/>
+        <Switch Toggled="Switch_Toggled"/>
+        <Label x:Name="switchStatusLabel" Margin="0,0,0,5" />
+
+        <Label Text="İlgilendiğiniz Kategorileri Seşiniz."/>
+
+        <HorizontalStackLayout>
+            <CheckBox x:Name="sportCheckBox" CheckedChanged = "onCheckBox_CheckedChanged" />
+            <Label Text="Spor" VerticalOptions="Center"/>            
+        </HorizontalStackLayout>
+        <HorizontalStackLayout>
+            <CheckBox x:Name="sinemaCheckBox" CheckedChanged = "onCheckBox_CheckedChanged"/>
+            <Label Text="Sinema"  VerticalOptions="Center"/>            
+        </HorizontalStackLayout>        
+        <HorizontalStackLayout>
+            <CheckBox x:Name="musicCheckBoks" CheckedChanged = "onCheckBox_CheckedChanged" />
+            <Label Text="Müzik"  VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout>
+           <Label x:Name="SelectedBoxes"  VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+    </StackLayout>
+   
+</ContentPage>

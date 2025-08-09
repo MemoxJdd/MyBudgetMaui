@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.0.32014.148
+VisualStudioVersion = 17.10.34928.147
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ilkprojem", "WinFormsApp2\ilkprojem.csproj", "{2086BE42-BDB4-4925-842A-2FFD9C8EDDBB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsApp2", "WinFormsApp2.csproj", "{33D2684C-45E5-4E34-B5B5-87B29EB251B5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,15 +11,15 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2086BE42-BDB4-4925-842A-2FFD9C8EDDBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2086BE42-BDB4-4925-842A-2FFD9C8EDDBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2086BE42-BDB4-4925-842A-2FFD9C8EDDBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2086BE42-BDB4-4925-842A-2FFD9C8EDDBB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33D2684C-45E5-4E34-B5B5-87B29EB251B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33D2684C-45E5-4E34-B5B5-87B29EB251B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33D2684C-45E5-4E34-B5B5-87B29EB251B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33D2684C-45E5-4E34-B5B5-87B29EB251B5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {DEA2A59B-5C1F-43B5-8D4D-F66C9A182723}
+		SolutionGuid = {FDFF3F83-04CD-4092-B75D-98C92BDF6AD8}
 	EndGlobalSection
 EndGlobal

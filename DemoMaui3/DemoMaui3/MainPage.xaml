@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DemoMaui3.MainPage">
+    <StackLayout>
+        <Label x:Name="ValueLabel" 
+               Text="Seçili Değer: 0"
+               FontSize="30"
+               HorizontalOptions="Center"
+               />
+
+        <Stepper x:Name="stepperControl"
+                 HorizontalOptions="Center"
+                 Minimum="10"
+                 Maximum="20"
+                 Increment="2"  
+                 Margin="0,0,0,10"
+                 ValueChanged="stepperControl_ValueChanged"/>
+
+        <Label Text="Ses Seviyesi" FontSize="Large" HorizontalOptions="Center"/>
+
+        <Slider x:Name="volumeSlider"
+                ValueChanged="volumeSlider_ValueChanged"
+                Minimum="10"
+                WidthRequest="300"
+                
+                Maximum="100"/>
+        <Label x:Name="sliderValueLabel"
+               HorizontalOptions="Center" 
+               Margin="0,0,0,20"/>
+
+        <DatePicker x:Name="DatePickerControl" Format="dd/mm/yyyy" FontSize="30" DateSelected="DatePicker_DateSelected" Margin="0,0,0,20"/>
+        <TimePicker x:Name="TimePickerControl" Format="HH:mm:ss" FontSize="20" PropertyChanged="OnTimeChanged"/>
+
+    </StackLayout>
+    
+
+</ContentPage>
