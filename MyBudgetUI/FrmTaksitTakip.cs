@@ -19,12 +19,16 @@ namespace MyBudgetUI
         public FrmTaksitTakip()
         {
             InitializeComponent();
+            //cmbKisiler.SelectedIndex = -1;
         }
 
         private void FrmTaksitTakip_Load(object sender, EventArgs e)
 
         {
-            using(var db = new BudgetContext())
+           // dgvTaksitDurum.AutoGenerateColumns = false;            
+          
+
+            using (var db = new BudgetContext())
     {
                 var kisiler = db.Kisiler
                     .Select(k => new { k.Id, k.Ad })
@@ -64,7 +68,7 @@ namespace MyBudgetUI
                         Kart = t.Harcama.Kart.KartAdi,
                         Harcama = t.Harcama.Aciklama,
                         Ay = donem,
-                        
+                       TaksitNo=t.TaksitNo,                        
                         Tutar = t.Tutar,
                         OdendiMi = odendiMi
                     };
@@ -81,6 +85,7 @@ namespace MyBudgetUI
                 dgvTaksitDurum.Columns["Tutar"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 dgvTaksitDurum.Columns["OdendiMi"].HeaderText = "Ödendi mi?";
                 dgvTaksitDurum.Columns["OdendiMi"].DefaultCellStyle.ForeColor = Color.DarkGreen;
+                dgvTaksitDurum.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             }
         }
 
@@ -115,7 +120,7 @@ namespace MyBudgetUI
                     .Where(t => t.Harcama != null && t.Harcama.KisiId == secilenKisiId)
                     .Select(t => new TaksitOdemeDurumuDto
                     {
-                        TaksitId = t.Id,
+                       // TaksitId = t.Id,
                         KisiAdi = t.Harcama.Kisi != null ? t.Harcama.Kisi.Ad : "(Bilinmiyor)",
                         KartAdi = t.Harcama.Kart != null ? t.Harcama.Kart.KartAdi : "(Kart Yok)",
                         Tarih = t.Harcama.Tarih,
@@ -144,6 +149,7 @@ namespace MyBudgetUI
                 {
                     dgvTaksitDurum.Columns["TaksitNo"].HeaderText = "Taksit No";
                     dgvTaksitDurum.Columns["TaksitNo"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                    dgvTaksitDurum.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
                 }
 
                 // Renk kontrolü

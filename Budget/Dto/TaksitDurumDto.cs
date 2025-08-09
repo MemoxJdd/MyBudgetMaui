@@ -12,7 +12,7 @@ namespace Budget.Dto
         public string Kart { get; set; }
         public string Harcama { get; set; }
         public string Ay { get; set; }
-        public int TaksitId { get; set; }
+       // public int TaksitId { get; set; }
         public int TaksitNo { get; set; }
         public decimal Tutar { get; set; }
         public bool OdendiMi { get; set; }

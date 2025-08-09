@@ -33,7 +33,10 @@
             label1 = new Label();
             cmbRol = new ComboBox();
             btnEkle = new Button();
-            button1 = new Button();
+            dgvKisiler = new DataGridView();
+            btnGuncelle = new Button();
+            btnSil = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvKisiler).BeginInit();
             SuspendLayout();
             // 
             // lblAd
@@ -73,7 +76,7 @@
             // 
             // btnEkle
             // 
-            btnEkle.Location = new Point(88, 94);
+            btnEkle.Location = new Point(274, 15);
             btnEkle.Name = "btnEkle";
             btnEkle.Size = new Size(130, 30);
             btnEkle.TabIndex = 4;
@@ -81,22 +84,46 @@
             btnEkle.UseVisualStyleBackColor = true;
             btnEkle.Click += btnEkle_Click;
             // 
-            // button1
+            // dgvKisiler
             // 
-            button1.Location = new Point(91, 147);
-            button1.Name = "button1";
-            button1.Size = new Size(131, 34);
-            button1.TabIndex = 5;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            dgvKisiler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvKisiler.Location = new Point(36, 97);
+            dgvKisiler.Name = "dgvKisiler";
+            dgvKisiler.RowHeadersWidth = 51;
+            dgvKisiler.Size = new Size(482, 336);
+            dgvKisiler.TabIndex = 5;
+            dgvKisiler.CellClick += dgvKisiler_CellClick;
+            // 
+            // btnGuncelle
+            // 
+            btnGuncelle.Location = new Point(36, 446);
+            btnGuncelle.Name = "btnGuncelle";
+            btnGuncelle.Size = new Size(142, 34);
+            btnGuncelle.TabIndex = 6;
+            btnGuncelle.Text = "Guncelle";
+            btnGuncelle.UseVisualStyleBackColor = true;
+            btnGuncelle.Visible = false;
+            btnGuncelle.Click += btnGuncelle_Click;
+            // 
+            // btnSil
+            // 
+            btnSil.Location = new Point(194, 447);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(141, 35);
+            btnSil.TabIndex = 7;
+            btnSil.Text = "Sil";
+            btnSil.UseVisualStyleBackColor = true;
+            btnSil.Visible = false;
+            btnSil.Click += btnSil_Click;
             // 
             // FrmKisiEkle
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(button1);
+            ClientSize = new Size(791, 531);
+            Controls.Add(btnSil);
+            Controls.Add(btnGuncelle);
+            Controls.Add(dgvKisiler);
             Controls.Add(btnEkle);
             Controls.Add(cmbRol);
             Controls.Add(label1);
@@ -105,6 +132,7 @@
             Name = "FrmKisiEkle";
             Text = "FrmKisiEkle";
             Load += FrmKisiGiris_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvKisiler).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -116,7 +144,9 @@
         private Label label1;
         private ComboBox cmbRol;
         private Button btnEkle;
-        private Button button1;
+        private DataGridView dgvKisiler;
+        private Button btnGuncelle;
+        private Button btnSil;
         // private Button btnEkle;
     }
 }

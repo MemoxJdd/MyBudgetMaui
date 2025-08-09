@@ -120,7 +120,7 @@ namespace MyBudgetUI
                              }).ToList();
 
 
-                dgvHarcamalar.DataSource = liste;
+                 dgvHarcamalar.DataSource = liste;
                  dgvHarcamalar.Columns["Id"].Width = 30;
                  dgvHarcamalar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
                
@@ -151,6 +151,7 @@ namespace MyBudgetUI
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     HarcamalariYukle(); // Listeyi güncelle
+                    ListeleHarcamalar();
                 }
             }
         }

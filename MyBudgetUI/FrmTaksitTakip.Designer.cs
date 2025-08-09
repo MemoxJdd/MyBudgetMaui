@@ -41,7 +41,7 @@
             dgvTaksitDurum.Location = new Point(-2, 49);
             dgvTaksitDurum.Name = "dgvTaksitDurum";
             dgvTaksitDurum.RowHeadersWidth = 51;
-            dgvTaksitDurum.Size = new Size(1047, 713);
+            dgvTaksitDurum.Size = new Size(1048, 713);
             dgvTaksitDurum.TabIndex = 0;
             // 
             // btnListele
@@ -76,7 +76,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1057, 774);
+            ClientSize = new Size(1058, 774);
             Controls.Add(lblKisisec);
             Controls.Add(cmbKisiler);
             Controls.Add(btnListele);

@@ -10,7 +10,7 @@ namespace Budget.Dto
     
         public class TaksitOdemeDurumuDto
         {
-            public int TaksitId { get; set; }
+           // public int TaksitId { get; set; }
             public int TaksitNo { get; set; }
             public string KisiAdi { get; set; }
             public string KartAdi { get; set; }

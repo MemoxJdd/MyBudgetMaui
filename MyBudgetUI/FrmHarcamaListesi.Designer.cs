@@ -86,8 +86,8 @@
         #endregion
 
         private DataGridView dgvHarcamalar;
-        private Button btnGuncelle;
-        private Button btnSil;
+        
+         
         
 
 
@@ -100,6 +100,7 @@
                 var row = dgvHarcamalar.Rows[e.RowIndex];
                 seciliHarcamaId = Convert.ToInt32(row.Cells["Id"].Value);
                 //txtAciklama.Text = row.Cells["Aciklama"].Value.ToString();
+              
             }
         }
        // private int seciliHarcamaId = -1;

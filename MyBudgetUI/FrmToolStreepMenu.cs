@@ -128,14 +128,14 @@ namespace MyBudgetUI
             var frm = new FrmBakiyeTakip();
             frm.ShowDialog();
         }
-        private void kişiDetayToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            int kisiId = 5; // test için geçici bir kullanıcı ID’si
-            string donem = "2025-08"; // test için örnek dönem
+        /* private void kişiDetayToolStripMenuItem_Click(object sender, EventArgs e)
+         {
+             int kisiId = 5; // test için geçici bir kullanıcı ID’si
+             string donem = "2025-08"; // test için örnek dönem
 
-            var frm = new FrmKisiDetay(kisiId, donem);
-            frm.ShowDialog();
-        }
+             var frm = new FrmKisiDetay(kisiId, donem);
+             frm.ShowDialog();
+         }*/
         private void FrmToolStreepMenu_Load(object sender, EventArgs e)
         {
             menuStrip1 = new MenuStrip();
@@ -188,7 +188,16 @@ namespace MyBudgetUI
 
         private void tsmKategoriRaporu_Click_1(object sender, EventArgs e)
         {
-           var frm=new FrmKategoriRapor();
+            var frm = new FrmKategoriRapor();
+            frm.ShowDialog();
+        }
+
+        private void odemeTakipToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int kisiId = 1; // test için geçici bir kullanıcı ID’si
+            string donem = "2025-08"; // test için örnek dönem
+
+            var frm = new FrmKisiDetay(kisiId, donem);
             frm.ShowDialog();
         }
     }

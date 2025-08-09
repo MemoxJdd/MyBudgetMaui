@@ -113,6 +113,7 @@ namespace MyBudgetUI
                     harcama.KategoriId = cmbKategori.SelectedValue != null ? Convert.ToInt32(cmbKategori.SelectedValue) : (int?)null;
 
                     db.SaveChanges();
+                    
 
                     // TAKSİT HESAPLAMA
                     var kart = db.Kartlar.FirstOrDefault(k => k.Id == harcama.KartId);
