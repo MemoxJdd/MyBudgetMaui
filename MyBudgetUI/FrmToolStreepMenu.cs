@@ -200,6 +200,12 @@ namespace MyBudgetUI
             var frm = new FrmKisiDetay(kisiId, donem);
             frm.ShowDialog();
         }
+
+        private void kişiselHarcamaDökümüToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+          var frm= new  FrmKisiselHarcamaEkstre();
+            frm.ShowDialog();
+        }
     }
 }
 

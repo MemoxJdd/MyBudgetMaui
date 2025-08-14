@@ -30,7 +30,7 @@ namespace MyBudgetUI
         }
 
         private void FrmOdemeGiris_Load(object sender, EventArgs e)
-        {
+        {OdemeleriYukle();
             try
             {
                 using (var db = new BudgetContext())
@@ -67,7 +67,40 @@ namespace MyBudgetUI
                 MessageBox.Show("Kişi listesi yüklenirken hata oluştu: " + ex.Message);
             }
         }
+        private void OdemeleriYukle()
+        {
+            using (var db = new BudgetContext())
+            {
+                var liste= db.Odemeler
+                    .Include(o => o.Kisi)
+                    .Select(o => new
+                    { 
+                        o.Id,
+                        KisiAd = o.Kisi != null ? o.Kisi.Ad : "(tanımsız)",
+                        o.Tarih,
+                        o.Aciklama,
+                        o.Tutar,
+                        o.Donem })
+                    .OrderBy(o => o.Tarih)
+                    .ToList();
 
+                dgvOdemeler.DataSource = liste;
+                dgvOdemeler.Columns["Id"].Visible = false;
+                dgvOdemeler.Columns["KisiAd"].HeaderText = "KisiAd";
+                dgvOdemeler.Columns["Tarih"].HeaderText = "Tarih";
+                dgvOdemeler.Columns["Aciklama"].HeaderText = "Açıklama";
+                dgvOdemeler.Columns["Tutar"].HeaderText = "Tutar";
+                dgvOdemeler.Columns["Tutar"].DefaultCellStyle.Format = "C2"; // Para formatı
+                dgvOdemeler.Columns["Donem"].HeaderText = "Dönem";
+                dgvOdemeler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                dgvOdemeler.Columns["Tutar"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvOdemeler.Columns["Donem"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                dgvOdemeler.Columns["Tutar"].DefaultCellStyle.Format = "C2";
+                dgvOdemeler.Columns["Id"].Width = 30;
+                dgvOdemeler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            }
+        }
         private void btnKaydet_Click(object sender, EventArgs e)
         {
             try
@@ -117,6 +150,7 @@ namespace MyBudgetUI
 
 
                     MessageBox.Show("Ödeme kaydedildi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    OdemeleriYukle();
                     cmbKisi.SelectedIndex = -1;
                     txtTutar.Clear();
                     txtAciklama.Clear();

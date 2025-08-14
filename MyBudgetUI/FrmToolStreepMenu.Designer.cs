@@ -47,10 +47,11 @@
             tsmBakiyeListesi = new ToolStripMenuItem();
             tsmKartEkstresi = new ToolStripMenuItem();
             taksitTakipListesiToolStripMenuItem = new ToolStripMenuItem();
+            odemeTakipToolStripMenuItem = new ToolStripMenuItem();
             tsmYonetim = new ToolStripMenuItem();
             tsmVeriTemizleme = new ToolStripMenuItem();
             programıKapatToolStripMenuItem = new ToolStripMenuItem();
-            odemeTakipToolStripMenuItem = new ToolStripMenuItem();
+            kişiselHarcamaDökümüToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -140,7 +141,7 @@
             // 
             // tsmRaporlar
             // 
-            tsmRaporlar.DropDownItems.AddRange(new ToolStripItem[] { tsmAylikRapor, tsmKisiselRapor, tsmKategoriRaporu, tsmBakiyeListesi, tsmKartEkstresi, taksitTakipListesiToolStripMenuItem, odemeTakipToolStripMenuItem });
+            tsmRaporlar.DropDownItems.AddRange(new ToolStripItem[] { tsmAylikRapor, tsmKisiselRapor, tsmKategoriRaporu, tsmBakiyeListesi, tsmKartEkstresi, taksitTakipListesiToolStripMenuItem, odemeTakipToolStripMenuItem, kişiselHarcamaDökümüToolStripMenuItem });
             tsmRaporlar.Font = new Font("Garamond", 13.8F, FontStyle.Bold);
             tsmRaporlar.Name = "tsmRaporlar";
             tsmRaporlar.Size = new Size(112, 30);
@@ -149,21 +150,21 @@
             // tsmAylikRapor
             // 
             tsmAylikRapor.Name = "tsmAylikRapor";
-            tsmAylikRapor.Size = new Size(293, 30);
+            tsmAylikRapor.Size = new Size(354, 30);
             tsmAylikRapor.Text = "Aylık Rapor";
             tsmAylikRapor.Click += tsmAylikRapor_Click;
             // 
             // tsmKisiselRapor
             // 
             tsmKisiselRapor.Name = "tsmKisiselRapor";
-            tsmKisiselRapor.Size = new Size(293, 30);
+            tsmKisiselRapor.Size = new Size(354, 30);
             tsmKisiselRapor.Text = "Kişisel Rapor";
             tsmKisiselRapor.Click += tsmKisiselRapor_Click;
             // 
             // tsmKategoriRaporu
             // 
             tsmKategoriRaporu.Name = "tsmKategoriRaporu";
-            tsmKategoriRaporu.Size = new Size(293, 30);
+            tsmKategoriRaporu.Size = new Size(354, 30);
             tsmKategoriRaporu.Text = "Kategori Raporu";
             tsmKategoriRaporu.CommandCanExecuteChanged += tsmKategoriRaporu_Click;
             tsmKategoriRaporu.Click += tsmKategoriRaporu_Click_1;
@@ -171,23 +172,30 @@
             // tsmBakiyeListesi
             // 
             tsmBakiyeListesi.Name = "tsmBakiyeListesi";
-            tsmBakiyeListesi.Size = new Size(293, 30);
+            tsmBakiyeListesi.Size = new Size(354, 30);
             tsmBakiyeListesi.Text = "Bakiye Listesi";
             tsmBakiyeListesi.Click += tsmBakiyeListesi_Click;
             // 
             // tsmKartEkstresi
             // 
             tsmKartEkstresi.Name = "tsmKartEkstresi";
-            tsmKartEkstresi.Size = new Size(293, 30);
+            tsmKartEkstresi.Size = new Size(354, 30);
             tsmKartEkstresi.Text = "Kart Ekstresi";
             tsmKartEkstresi.Click += tsmKartEkstresi_Click;
             // 
             // taksitTakipListesiToolStripMenuItem
             // 
             taksitTakipListesiToolStripMenuItem.Name = "taksitTakipListesiToolStripMenuItem";
-            taksitTakipListesiToolStripMenuItem.Size = new Size(293, 30);
+            taksitTakipListesiToolStripMenuItem.Size = new Size(354, 30);
             taksitTakipListesiToolStripMenuItem.Text = "Taksit Takip Listesi";
             taksitTakipListesiToolStripMenuItem.Click += taksitTakipListesiToolStripMenuItem_Click;
+            // 
+            // odemeTakipToolStripMenuItem
+            // 
+            odemeTakipToolStripMenuItem.Name = "odemeTakipToolStripMenuItem";
+            odemeTakipToolStripMenuItem.Size = new Size(354, 30);
+            odemeTakipToolStripMenuItem.Text = "Odeme Takip";
+            odemeTakipToolStripMenuItem.Click += odemeTakipToolStripMenuItem_Click;
             // 
             // tsmYonetim
             // 
@@ -211,12 +219,12 @@
             programıKapatToolStripMenuItem.Text = "Programı Kapat";
             programıKapatToolStripMenuItem.Click += programıKapatToolStripMenuItem_Click;
             // 
-            // odemeTakipToolStripMenuItem
+            // kişiselHarcamaDökümüToolStripMenuItem
             // 
-            odemeTakipToolStripMenuItem.Name = "odemeTakipToolStripMenuItem";
-            odemeTakipToolStripMenuItem.Size = new Size(293, 30);
-            odemeTakipToolStripMenuItem.Text = "Odeme Takip";
-            odemeTakipToolStripMenuItem.Click += odemeTakipToolStripMenuItem_Click;
+            kişiselHarcamaDökümüToolStripMenuItem.Name = "kişiselHarcamaDökümüToolStripMenuItem";
+            kişiselHarcamaDökümüToolStripMenuItem.Size = new Size(354, 30);
+            kişiselHarcamaDökümüToolStripMenuItem.Text = "Kişisel Harcama Dökümü";
+            kişiselHarcamaDökümüToolStripMenuItem.Click += kişiselHarcamaDökümüToolStripMenuItem_Click;
             // 
             // FrmToolStreepMenu
             // 
@@ -264,5 +272,6 @@
         private ToolStripMenuItem taksitTakipListesiToolStripMenuItem;
         private ToolStripMenuItem programıKapatToolStripMenuItem;
         private ToolStripMenuItem odemeTakipToolStripMenuItem;
+        private ToolStripMenuItem kişiselHarcamaDökümüToolStripMenuItem;
     }
 }

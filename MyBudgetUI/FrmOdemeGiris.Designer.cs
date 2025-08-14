@@ -37,6 +37,8 @@
             lblTutar = new Label();
             btnKaydet = new Button();
             dtpTarih = new DateTimePicker();
+            dgvOdemeler = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvOdemeler).BeginInit();
             SuspendLayout();
             // 
             // lblKisi
@@ -99,7 +101,7 @@
             // 
             // btnKaydet
             // 
-            btnKaydet.Location = new Point(100, 190);
+            btnKaydet.Location = new Point(307, 35);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(114, 35);
             btnKaydet.TabIndex = 8;
@@ -115,11 +117,21 @@
             dtpTarih.Size = new Size(172, 27);
             dtpTarih.TabIndex = 10;
             // 
+            // dgvOdemeler
+            // 
+            dgvOdemeler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvOdemeler.Location = new Point(24, 200);
+            dgvOdemeler.Name = "dgvOdemeler";
+            dgvOdemeler.RowHeadersWidth = 51;
+            dgvOdemeler.Size = new Size(568, 438);
+            dgvOdemeler.TabIndex = 11;
+            // 
             // FrmOdemeGiris
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(635, 433);
+            ClientSize = new Size(633, 650);
+            Controls.Add(dgvOdemeler);
             Controls.Add(dtpTarih);
             Controls.Add(btnKaydet);
             Controls.Add(lblTutar);
@@ -132,6 +144,7 @@
             Name = "FrmOdemeGiris";
             Text = "FrmOdemeler";
             Load += FrmOdemeGiris_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvOdemeler).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -148,5 +161,6 @@
         private Button btnKaydet;
         private Button btnOdemeRapor;
         private DateTimePicker dtpTarih;
+        private DataGridView dgvOdemeler;
     }
 }

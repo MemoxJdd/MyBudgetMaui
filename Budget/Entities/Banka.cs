@@ -11,7 +11,7 @@ namespace Budget.Entities
         public class Banka
         {
             public int Id { get; set; }
-            public string BankaAdi { get; set; } = string.Empty;
+            public string Ad { get; set; } = string.Empty;
 
             // Navigation
             public ICollection<Kart> Kartlar { get; set; }
