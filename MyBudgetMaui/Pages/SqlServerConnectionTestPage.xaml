@@ -12,7 +12,6 @@
                 <Label x:Name="LblStatus" Text="CanConnectAsync: -" FontSize="16" />
             </HorizontalStackLayout>
 
-            <!-- & -> &amp; -->
             <Button x:Name="BtnRun"
                     Text="Run Test &amp; Load Data"
                     HeightRequest="56"
@@ -22,16 +21,43 @@
 
             <Label Text="Kisiler" FontAttributes="Bold" FontSize="20" />
 
-            <CollectionView ItemsSource="{Binding Kisiler}" SelectionMode="None">
+            <CollectionView x:Name="PeopleView"
+                            ItemsSource="{Binding Kisiler}"
+                            SelectionMode="Single"
+                            SelectionChanged="PeopleView_SelectionChanged">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Grid Padding="8" ColumnDefinitions="50,*,auto">
+                        <Grid Padding="8" ColumnDefinitions="50,*,120">
                             <Label Text="{Binding Id}" Grid.Column="0" />
                             <Label Text="{Binding Ad}" Grid.Column="1" />
+                            <Label Text="{Binding Rol}" Grid.Column="2" />
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
+            <BoxView HeightRequest="1" Opacity="0.1" />
+
+            <Label Text="Hızlı Ekle/Sil Testi" FontAttributes="Bold" FontSize="18" />
+            <Entry x:Name="TxtAd" Placeholder="Yeni kişi adı" />
+
+            <!-- Rol zorunlu: tablo NOT NULL -->
+            <Picker x:Name="PckRol" Title="Rol seçin">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>ortak</x:String>
+                        <x:String>anne</x:String>
+                        <x:String>baba</x:String>
+                        <x:String>cocuk</x:String>
+                        <x:String>Ticari</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Kişi Ekle" Clicked="BtnAdd_Clicked" />
+                <Button x:Name="BtnDelete" Text="Seçileni Sil" Clicked="BtnDelete_Clicked" IsEnabled="False" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

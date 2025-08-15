@@ -1,5 +1,5 @@
 ﻿using Supabase;
-using MyBudgetMaui.Data.Models;
+using MyBudgetMaui.Models;
 
 namespace MyBudgetMaui.Services;
 

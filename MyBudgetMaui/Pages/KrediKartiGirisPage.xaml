@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.KrediKartiGirisPage"
+             Title="Kredi Kartı Giriş">
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="8,0">
+            <Label Text="Harcama Giriş" FontSize="22" VerticalTextAlignment="Center"/>
+            <Button Grid.Column="1"
+        Text="Ana Menü"
+        FontSize="18"
+        BackgroundColor="Transparent"
+        Command="{Binding GoHomeCommand}"/>
+        </Grid>
+    </NavigationPage.TitleView>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Button Text="Ana Menü" FontSize="18" Clicked="ToolbarHome_Clicked"/>
+            <Label Text="Kredi Kartı Giriş" FontSize="28" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Entry x:Name="TxtKartAdi" Grid.Row="0" Grid.ColumnSpan="2" Placeholder="Kart Adı" />
+
+                <Picker x:Name="PckBanka" Grid.Row="1" Grid.ColumnSpan="2" Title="Banka seçin" />
+
+                <Picker x:Name="PckSahip" Grid.Row="2" Grid.ColumnSpan="2" Title="Kart Sahibi (Kişi) seçin" />
+
+                <Picker x:Name="PckKesim" Grid.Row="3" Grid.Column="0" Title="Kesim Günü (1-31)" />
+                <Picker x:Name="PckSonOdeme" Grid.Row="3" Grid.Column="1" Title="Son Ödeme Günü (1-31)" />
+
+                <Button x:Name="BtnKaydet" Grid.Row="4" Grid.Column="0" Text="Ekle" Clicked="BtnKaydet_Clicked" />
+                <Button x:Name="BtnTemizle" Grid.Row="4" Grid.Column="1" Text="Temizle" Clicked="BtnTemizle_Clicked" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button x:Name="BtnSil" Text="Seçileni Sil" IsEnabled="False" Clicked="BtnSil_Clicked" />
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked" />
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+
+            <CollectionView x:Name="KartlarView"
+                            ItemsSource="{Binding Kartlar}"
+                            SelectionMode="Single"
+                            SelectionChanged="KartlarView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="50,*,140,140,80,120">
+                            <Label Text="{Binding Id}" Grid.Column="0" />
+                            <Label Text="{Binding KartAdi}" Grid.Column="1" />
+                            <Label Text="{Binding BankaAdi}" Grid.Column="2" />
+                            <Label Text="{Binding SahipAd}" Grid.Column="3" />
+                            <Label Text="{Binding KesimGunu}" Grid.Column="4" />
+                            <Label Text="{Binding SonOdemeGunu}" Grid.Column="5" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

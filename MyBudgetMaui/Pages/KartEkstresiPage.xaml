@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.KartEkstresiPage"
+             Title="Kart Ekstresi">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ana Menü" Clicked="ToolbarHome_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Filtreler -->
+            <Grid ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto,Auto"
+            ColumnSpacing="12" RowSpacing="12">
+
+                <Picker x:Name="PckKart"
+                Grid.Row="0" Grid.ColumnSpan="2"
+                Title="Kart seçin"
+                SelectedIndexChanged="PckKart_SelectedIndexChanged" />
+
+                <Picker x:Name="PckDonem"
+                Grid.Row="1" Grid.ColumnSpan="2"
+                Title="Dönem (yyyy-MM)" />
+
+                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="10">
+                    <Button Text="Listele" Clicked="BtnListele_Clicked"/>
+                    <Button x:Name="BtnExcel" Text="Excel" Clicked="BtnExcel_Clicked" IsEnabled="False"/>
+                    <Button x:Name="BtnPdf"   Text="PDF"   Clicked="BtnPdf_Clicked"   IsEnabled="False"/>
+                    <Button x:Name="BtnEmail" Text="E-posta" Clicked="BtnEmail_Clicked" IsEnabled="False"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Özet -->
+            <HorizontalStackLayout Spacing="18">
+                <Label x:Name="LblToplam" Text="Toplam: 0,00" FontAttributes="Bold"/>
+                <Label x:Name="LblTaksitBilgi"/>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False"/>
+
+            <!-- Liste -->
+            <CollectionView x:Name="EkstreView"
+                      ItemsSource="{Binding Satirlar}"
+                      SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Kolonlar: Tarih, Dönem, Tip, Taksit(2/10), Kategori, Market, Tutar, Açıklama -->
+                        <Grid Padding="8" ColumnDefinitions="100,90,80,70,*,*,110,80">
+                           
+                            <Label Text="{Binding Tarih, StringFormat='{}{0:dd-MM-yyyy}'}" Grid.Column="0"/>
+
+                            <Label Text="{Binding Donem}" Grid.Column="1"/>
+                            <Label Text="{Binding Tip}" Grid.Column="2"/>
+                            <Label Text="{Binding Taksit}" Grid.Column="3"/>
+                            <!-- 2/10 -->
+                            <Label Text="{Binding Kategori}" Grid.Column="4"/>
+                            <Label Text="{Binding Market}" Grid.Column="5"/>
+                            <Label Text="{Binding Tutar, StringFormat='{}{0:N2}'}" Grid.Column="6"/>
+                            <Label Text="{Binding Aciklama}" Grid.Column="7"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

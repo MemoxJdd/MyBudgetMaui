@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.OdemelerPage"
+             Title="Ödemeler">
+
+    <!-- İstersen Toolbar yerine TitleView kullanabilirsin -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ana Menü" Clicked="ToolbarHome_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- FORM -->
+            <Grid ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+            ColumnSpacing="12" RowSpacing="12">
+
+                <Picker x:Name="PckKisi"  Grid.Row="0" Grid.ColumnSpan="2" Title="Kişi seçin" />
+                <Picker x:Name="PckKart"  Grid.Row="1" Grid.ColumnSpan="2" Title="Kart (opsiyonel)" />
+
+                <Entry  x:Name="TxtTutar" Grid.Row="2" Grid.ColumnSpan="2" Placeholder="Tutar" Keyboard="Numeric" />
+
+                <DatePicker x:Name="DpTarih" Grid.Row="3" Grid.ColumnSpan="2"
+                    DateSelected="DpTarih_DateSelected" />
+
+                <!-- DÖNEM GÖRÜNTÜLE -->
+                <HorizontalStackLayout Grid.Row="4" Grid.ColumnSpan="2" Spacing="8">
+                    <Label Text="Dönem:" VerticalOptions="Center"/>
+                    <Label x:Name="LblDonem" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Entry  x:Name="TxtAciklama" Grid.Row="5" Grid.ColumnSpan="2" Placeholder="Açıklama (opsiyonel)" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button x:Name="BtnEkle"     Text="Ekle"     Clicked="BtnEkle_Clicked"/>
+                <Button x:Name="BtnGuncelle" Text="Güncelle" Clicked="BtnGuncelle_Clicked" IsEnabled="False"/>
+                <Button x:Name="BtnTemizle"  Text="Temizle"  Clicked="BtnTemizle_Clicked"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button x:Name="BtnSil" Text="Seçileni Sil" IsEnabled="False" Clicked="BtnSil_Clicked"/>
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked"/>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False"/>
+
+            <!-- LİSTE -->
+            <CollectionView x:Name="OdemelerView"
+                      ItemsSource="{Binding Odemeler}"
+                      SelectionMode="Single"
+                      SelectionChanged="OdemelerView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="60,*,*,120,90,120,*">
+                            <Label Text="{Binding Id}" Grid.Column="0" />
+                            <Label Text="{Binding KisiAd}" Grid.Column="1" />
+                            <Label Text="{Binding KartAdi}" Grid.Column="2" />
+                            <Label Text="{Binding Tarih, StringFormat='{}{0:yyyy-MM-dd}'}" Grid.Column="3" />
+                            <Label Text="{Binding Donem}" Grid.Column="4" />
+                            <Label Text="{Binding Tutar, StringFormat='{}{0:N2}'}" Grid.Column="5" />
+                            <Label Text="{Binding Aciklama}" Grid.Column="6" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

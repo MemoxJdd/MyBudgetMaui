@@ -3,8 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MyBudgetMaui.Pages.KisiAddPage"
              Title="Kişi Ekle">
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="8,0">
+            <Label Text="Harcama Giriş" FontSize="22" VerticalTextAlignment="Center"/>
+            <Button Grid.Column="1"
+          Text="Ana Menü"
+          FontSize="18"
+          BackgroundColor="Transparent"
+          Clicked="ToolbarHome_Clicked"/>
+        </Grid>
+    </NavigationPage.TitleView>
 
     <VerticalStackLayout Padding="20" Spacing="12">
+        <Button Text="Ana Menü" FontSize="18" Clicked="ToolbarHome_Clicked"/>
         <Entry Placeholder="Ad" Text="{Binding Ad}" />
         <Entry Placeholder="Rol (opsiyonel)" Text="{Binding Rol}" />
 

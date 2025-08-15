@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.KisiKartGirisPage"
+             Title="Kişi Kart Giriş">
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="8,0">
+            <Label Text="Harcama Giriş" FontSize="22" VerticalTextAlignment="Center"/>
+            <Button Grid.Column="1"
+              Text="Ana Menü"
+              FontSize="18"
+              BackgroundColor="Transparent"
+              Clicked="ToolbarHome_Clicked"/>
+        </Grid>
+    </NavigationPage.TitleView>
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+                <Button Text="Ana Menü" FontSize="18"  Clicked="ToolbarHome_Clicked"/>
+                <Label Text="Kişi Kart Giriş" FontSize="28" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Entry x:Name="TxtAd" Grid.Row="0" Grid.ColumnSpan="2" Placeholder="Ad" />
+                <Picker x:Name="PckRol" Grid.Row="1" Grid.ColumnSpan="2" Title="Rol seçin">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>ortak</x:String>
+                            <x:String>anne</x:String>
+                            <x:String>baba</x:String>
+                            <x:String>cocuk</x:String>
+                            <x:String>Ticari</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Button x:Name="BtnKaydet" Grid.Row="2" Grid.Column="0" Text="Ekle" Clicked="BtnKaydet_Clicked" />
+                <Button x:Name="BtnTemizle" Grid.Row="2" Grid.Column="1" Text="Temizle" Clicked="BtnTemizle_Clicked" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button x:Name="BtnSil" Text="Seçileni Sil" IsEnabled="False" Clicked="BtnSil_Clicked" />
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked" />
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+
+            <CollectionView x:Name="KisilerView"
+                            ItemsSource="{Binding Kisiler}"
+                            SelectionMode="Single"
+                            SelectionChanged="KisilerView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="60,*,120">
+                            <Label Text="{Binding Id}" Grid.Column="0" />
+                            <Label Text="{Binding Ad}" Grid.Column="1" />
+                            <Label Text="{Binding Rol}" Grid.Column="2" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

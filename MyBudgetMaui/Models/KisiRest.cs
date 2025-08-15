@@ -1,7 +1,7 @@
 ﻿using Supabase.Postgrest.Attributes;
 using Supabase.Postgrest.Models;
 
-namespace MyBudgetMaui.Data.Models;
+namespace MyBudgetMaui.Models;
 
 [Table("kisiler")]
 public class KisiRest : BaseModel

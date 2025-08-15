@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.TaksitlerPage" >
+
+<NavigationPage.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="8,0">
+            <Label Text="Harcama Giriş" FontSize="22" VerticalTextAlignment="Center"/>
+            <Button Grid.Column="1"
+            Text="Ana Menü"
+            FontSize="18"
+            BackgroundColor="Transparent"
+            Command="{Binding GoHomeCommand}"/>
+            
+        </Grid>
+    </NavigationPage.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Button Text="Ana Menü" FontSize="18" Clicked="ToolbarHome_Clicked"/>
+            <Label Text="Taksitler" FontSize="28" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Yalnızca Ödenmemiş" Clicked="BtnFiltreOdenmemis_Clicked" />
+                <Button Text="Tümü" Clicked="BtnFiltreTum_Clicked" />
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked" />
+            </HorizontalStackLayout>
+
+            <!-- BUNUN x:Name'i 'Busy' olmalı -->
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+
+            <CollectionView x:Name="TaksitlerView"
+                      ItemsSource="{Binding Taksitler}"
+                      SelectionMode="Single"
+                      SelectionChanged="TaksitlerView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="60,*,*,*,120,120,90,100">
+                            <Label Text="{Binding Id}" Grid.Column="0" />
+                            <Label Text="{Binding KisiAd}" Grid.Column="1" />
+                            <Label Text="{Binding KartAdi}" Grid.Column="2" />
+                            <Label Text="{Binding MarketAdi}" Grid.Column="3" />
+                            <Label Text="{Binding TaksitNoToplam}" Grid.Column="4" />
+                            <Label Text="{Binding OdemeTarihi, StringFormat='{}{0:yyyy-MM-dd}'}" Grid.Column="5" />
+                            <Label Text="{Binding Tutar, StringFormat='{}{0:N2}'}" Grid.Column="6" />
+                            <Label Text="{Binding OdenenMiLabel}" Grid.Column="7" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="12">
+                <!-- x:Name'ler birebir bu olmalı -->
+                <Button x:Name="BtnOde" Text="Seçileni Ödendi Yap" IsEnabled="False" Clicked="BtnOde_Clicked" />
+                <Button x:Name="BtnGeriAl" Text="Ödendi'yi Geri Al" IsEnabled="False" Clicked="BtnGeriAl_Clicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

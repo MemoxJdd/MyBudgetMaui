@@ -59,6 +59,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+  <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+  <PackageReference Include="MailKit" Version="4.13.0" />
   <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
   <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.8" />
   <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.8">
@@ -76,6 +78,7 @@
   <!-- İsteğe bağlı ama faydalı: -->
   <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
   <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="8.0.0" />
+  <PackageReference Include="QuestPDF" Version="2025.7.0" />
   <PackageReference Include="Supabase" Version="1.1.1" />
   <PackageReference Include="Supabase.Postgrest" Version="4.1.0" />
   <PackageReference Include="Supabase.Storage" Version="2.0.2" />
@@ -87,8 +90,14 @@
 </PropertyGroup>
 
 <ItemGroup>
-  <Compile Update="Pages\BankaAddPage.xaml.cs">
-    <DependentUpon>BankaAddPage.xaml</DependentUpon>
+  <Compile Update="Pages\BankaGirisPage.xaml.cs">
+    <DependentUpon>BankaGirisPage.xaml</DependentUpon>
+  </Compile>
+  <Compile Update="Pages\KategoriGirisPage.xaml.cs">
+    <DependentUpon>KategoriGirisPage.xaml</DependentUpon>
+  </Compile>
+  <Compile Update="Pages\KrediKartiGirisPage.xaml.cs">
+    <DependentUpon>KrediKartiGirisPage.xaml</DependentUpon>
   </Compile>
   <Compile Update="Pages\SqlServerConnectionTestPage.xaml.cs">
     <DependentUpon>SqlServerConnectionTestPage.xaml</DependentUpon>
@@ -96,22 +105,43 @@
 </ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Pages\KartAddPage.xaml">
+	  <MauiXaml Update="Pages\AnaMenuPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\KategoriAddPage.xaml">
+	  <MauiXaml Update="Pages\HarcamaGirisPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\KartEkstresiPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\KrediKartiGirisPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\KategoriGirisPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\KisiAddPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\BankaAddPage.xaml">
+	  <MauiXaml Update="Pages\BankaGirisPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\KisiKartGirisPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\MarketGirisPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\OdemeGirisPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\SqlServerConnectionTestPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\SqlDataTestPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\TaksitlerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.HarcamaGirisPage"
+             Title="Harcama Giriş">
+
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="8,0">
+            <Label Text="Harcama Giriş" FontSize="22" VerticalTextAlignment="Center"/>
+            <Button Grid.Column="1"
+            Text="Ana Menü"
+            FontSize="18"
+            BackgroundColor="Transparent"
+            Command="{Binding GoHomeCommand}"/>
+        </Grid>
+    </NavigationPage.TitleView>
+
+    <ScrollView>
+
+       
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Button Text="Ana Menü" FontSize="18"  Clicked="ToolbarHome_Clicked"/>
+            <Label Text="Harcama Giriş" FontSize="28" />
+            
+
+            <!-- Form -->
+            <Grid ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+            ColumnSpacing="12" RowSpacing="12">
+
+                <Picker x:Name="PckKisi" Grid.Row="0" Grid.ColumnSpan="2" Title="Kişi seçin" />
+                <Picker x:Name="PckKart" Grid.Row="1" Grid.ColumnSpan="2" Title="Kart seçin" />
+                <Picker x:Name="PckKategori" Grid.Row="2" Grid.ColumnSpan="2" Title="Kategori seçin" />
+                <Picker x:Name="PckMarket" Grid.Row="3" Grid.ColumnSpan="2" Title="Market seçin (opsiyonel)" />
+
+                <!-- Taksit sayısı -->
+                <HorizontalStackLayout Grid.Row="4" Grid.ColumnSpan="2" Spacing="10">
+                    <Label Text="Taksit sayısı (1=peşin):" VerticalOptions="Center" />
+                    <Label x:Name="LblTaksit" Text="1" VerticalOptions="Center" />
+                    <Stepper x:Name="StpTaksit" Minimum="1" Maximum="24" Increment="1"
+                   ValueChanged="StpTaksit_ValueChanged" />
+                </HorizontalStackLayout>
+
+                <Entry x:Name="TxtTutar" Grid.Row="5" Grid.ColumnSpan="2" Placeholder="Tutar" Keyboard="Numeric" />
+
+                <DatePicker x:Name="DpTarih" Grid.Row="6" Grid.Column="0" />
+                <HorizontalStackLayout Grid.Row="6" Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                    <Label Text="Ortak mı?" VerticalOptions="Center" />
+                    <Switch x:Name="SwOrtak" />
+                </HorizontalStackLayout>
+
+                <Entry x:Name="TxtAciklama" Grid.Row="7" Grid.ColumnSpan="2" Placeholder="Açıklama (opsiyonel)" />
+
+                <Button x:Name="BtnKaydet" Grid.Row="8" Grid.Column="0" Text="Ekle" Clicked="BtnKaydet_Clicked" />
+                <Button x:Name="BtnTemizle" Grid.Row="8" Grid.Column="1" Text="Temizle" Clicked="BtnTemizle_Clicked" />
+            </Grid>
+
+            <!-- Sil / Yenile -->
+            <HorizontalStackLayout Spacing="12">
+                <Button x:Name="BtnSil" Text="Seçileni Sil" IsEnabled="False" Clicked="BtnSil_Clicked" />
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked" />
+                <!-- YENİ: Güncelle butonu -->
+                <Button x:Name="BtnGuncelle" Text="Güncelle" IsEnabled="False" Clicked="BtnGuncelle_Clicked" />
+                <Button Text="Yenile" Clicked="BtnYenile_Clicked" />
+
+            </HorizontalStackLayout>
+
+            <!-- Busy -->
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+
+            <!-- Liste -->
+            <CollectionView x:Name="HarcamalarView"
+                      ItemsSource="{Binding Harcamalar}"
+                      SelectionMode="Single"
+                      SelectionChanged="HarcamalarView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="60,*,*,*,*,110,120,70,70,*">
+                            <Label Text="{Binding Id}" Grid.Column="0" />
+                            <Label Text="{Binding KisiAd}" Grid.Column="1" />
+                            <Label Text="{Binding KartAdi}" Grid.Column="2" />
+                            <Label Text="{Binding KategoriAdi}" Grid.Column="3" />
+                            <Label Text="{Binding MarketAdi}" Grid.Column="4" />
+                            <Label Text="{Binding Tutar, StringFormat='{}{0:N2}'}" Grid.Column="5" />
+                            <Label Text="{Binding Tarih, StringFormat='{}{0:yyyy-MM-dd}'}" Grid.Column="6" />
+                            <Label Text="{Binding OrtakMi}" Grid.Column="7" />
+                            <Label Text="{Binding TaksitSayisi}" Grid.Column="8" />
+                            <Label Text="{Binding Aciklama}" Grid.Column="9" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -23,8 +23,8 @@ namespace MyBudgetMaui // App.xaml'daki x:Class ile birebir aynı olmalı
                 Debug.WriteLine("UnobservedTask: " + e.Exception);
 #endif
 
-            var startPage = sp.GetRequiredService<SqlServerConnectionTestPage>(); // kayıtlı olduğuna emin
-            MainPage = new NavigationPage(startPage);
+            // var startPage = sp.GetRequiredService<SqlServerConnectionTestPage>(); // kayıtlı olduğuna emin
+            MainPage = new NavigationPage(new MyBudgetMaui.Pages.AnaMenuPage());
         }
     }
 }

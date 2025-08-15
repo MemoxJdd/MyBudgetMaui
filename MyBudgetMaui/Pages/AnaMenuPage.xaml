@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBudgetMaui.Pages.AnaMenuPage"
+             Title="Ana Menü">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="Ana Menü" FontSize="28" />
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="14" RowSpacing="14">
+
+                <Button Grid.Row="0" Grid.Column="0" Text="Kişiler" Clicked="BtnKisiler_Clicked" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Bankalar" Clicked="BtnBankalar_Clicked" />
+
+                <Button Grid.Row="1" Grid.Column="0" Text="Kredi Kartları" Clicked="BtnKartlar_Clicked" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Harcamalar" Clicked="BtnHarcamalar_Clicked" />
+
+                <Button Grid.Row="2" Grid.Column="0" Text="Ödemeler" Clicked="BtnOdemeler_Clicked" />
+                <Button Grid.Row="2" Grid.Column="1" Text="Kategoriler" Clicked="BtnKategoriler_Clicked" />
+
+                <Button Grid.Row="3" Grid.Column="0" Text="Taksitler" Clicked="BtnTaksitler_Clicked" />
+                <Button Grid.Row="3" Grid.Column="1" Text="Raporlar" Clicked="BtnRaporlar_Clicked" />
+               
+
+                <Button Grid.Row="4" Grid.Column="0" Text="Ayarlar" Clicked="BtnAyarlar_Clicked" />
+                <Button Grid.Row="4" Grid.Column="1" Text="SQL Bağlantı Testi" Clicked="BtnSqlTest_Clicked" />
+
+                <Button Grid.Row="5" Grid.Column="0" Text="Marketler" Clicked="BtnMarketler_Clicked" />
+                <Button Grid.Row="5" Grid.Column="1" Text="KrediKart Ekstresi" Clicked="BtnKartEkstre_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
